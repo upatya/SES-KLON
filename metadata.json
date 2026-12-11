@@ -1,0 +1,6 @@
+{
+  "name": "Sesim AI",
+  "description": "ZONOS3-Mini tabanlı çevrimdışı Türkçe ses stüdyosu, ses profili çıkarıcı ve WAV seslendirici",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

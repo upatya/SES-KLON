@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Sesim AI ZONOS3-Mini Runtime</title>
+</head>
+<body>
+  <script>
+    (function () {
+      function reportBootError(msg) {
+        try {
+          if (window.SesimWasmNative && typeof window.SesimWasmNative.onBridgeScriptError === 'function') {
+            window.SesimWasmNative.onBridgeScriptError(String(msg || 'Bilinmeyen WebView script hatası'));
+          }
+        } catch (_) {}
+      }
+      window.addEventListener('error', function (ev) {
+        if (ev && ev.message) {
+          reportBootError(ev.message + (ev.filename ? ' @ ' + ev.filename + ':' + ev.lineno : ''));
+        } else if (ev && ev.target && (ev.target.src || ev.target.href)) {
+          reportBootError('Modül yüklenemedi: ' + (ev.target.src || ev.target.href));
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function (ev) {
+        var reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unhandled promise rejection';
+        reportBootError(reason);
+      });
+    })();
+  </script>
+  <script type="module" src="./zonos_bridge.js"></script>
+</body>
+</html>
